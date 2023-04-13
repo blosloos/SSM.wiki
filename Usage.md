@@ -38,13 +38,13 @@ Otherwise, and if you do not require any modifications to it, the example `input
 
 
 ##### 3. select columns
-Specifiy the `input_table` column names to be used for
+Specifiy the `input_table` names for minimum and maximum columns to be used for
 
 > `use_columns_local_discharge <- c("Q347_L_s_min", "Q347_L_s_max")` 
 
 and for
 
-> `use_columns_local_discharge_for_fractions <- "Q347_L_s_min"`
+> `use_columns_STP_elimination_rate <- c("STP_elimination_min", "STP_elimination_max")`
 
 
 ##### 4. define output path
@@ -60,52 +60,21 @@ Now, specify the properties of the compound for which you want to simulate the d
 
 ... and its daily load discharged per capita (for range calculations, the lower and higher estimates need to be provided):
 
-> `compound_load_gramm_per_capita_and_day <- c(
-	100 * 1E-6,
-	500 * 1E-6
-)`
+> `compound_load_gramm_per_capita_and_day <- c(100 * 1E-6, 500 * 1E-6)`
 
 ... and finally its elimination ranges for the different STP stages (mind the `=c( , )` syntax for each of the entries to this data frame variable):
 
-> `compound_elimination_STP <- data.frame(
-COD_treatment = c(0.4, 0.5),
-nitrification = c(0.3, 0.6),
-denitrification = c(0.15, 0.2),
-P_elimination = c(0.1, 0.2),
-GAC = c(0, 0.15),
-combi = c(0, 0.05),
-ozonation = c(0.4, 0.7),
-PAC = c(0, 0.3),
-undefined = c(0, 0.12)
-)`
+> `compound_elimination_STP <- data.frame(COD_treatment = c(0.4, 0.5), nitrification = c(0.3, 0.6), denitrification = c(0.15, 0.2), P_elimination = c(0.1, 0.2), GAC = c(0, 0.15), combi = c(0, 0.05), ozonation = c(0.4, 0.7), PAC = c(0, 0.3), undefined = c(0, 0.12))`
 
 
 ##### 6. run `wrap_table`
 Using the above variables as function arguments, and some additional arguments defined directly in the function call, execute `wrap_table`:
 
-> `wrap_table(
-> input_table = input_table,					
-> STP_scenario_year = 2030,
-> STP_reroute = TRUE,									
-STP_filter_steps = TRUE,							
-STP_discharge_per_capita = 375,						
-compound_name = compound_name,
-compound_load_gramm_per_capita_and_day = compound_load_gramm_per_capita_and_day,
-compound_elimination_method = "compound_specific",	
-compound_elimination_STP = compound_elimination_STP,						
-with_lake_elimination = FALSE,
-add_absolute_load = FALSE,
-use_columns_local_river_discharge = use_columns_local_discharge,
-use_STP_elimination_rate = use_columns_STP_elimination_rate,
-add_columns_from_input_table = c("ID_next", "X_position", "Y_position"),
-scenario_name = compound_name,
-path_out = path_out,									
-overwrite = TRUE,
-write_csv = TRUE,									
-use_sep_csv = ","
-)`
+> `wrap_table(input_table = input_table, STP_scenario_year = 2030, STP_reroute = TRUE, STP_filter_steps = TRUE,	STP_discharge_per_capita = 375,	 compound_name = compound_name, compound_load_gramm_per_capita_and_day = compound_load_gramm_per_capita_and_day, compound_elimination_method = "compound_specific", compound_elimination_STP = compound_elimination_STP, with_lake_elimination = FALSE, add_absolute_load = FALSE, use_columns_local_river_discharge = use_columns_local_discharge, use_STP_elimination_rate = use_columns_STP_elimination_rate, add_columns_from_input_table = c("ID_next", "X_position", "Y_position"), scenario_name = compound_name, path_out = path_out, overwrite = TRUE, write_csv = TRUE, use_sep_csv = ",")`
 
+After having run the function (i.e., the R command prompt `>` appears gain), check your `path_out`-folder for an csv output file named after your compound. Check the `Value` section at `?wrap_table` for a documentation of this output file.
 
+Apart from what is used above, there are numerous other options for running `wrap_table` (e.g., on lake elimination, or adding absolute loads, or using STP- instead of compound-specific elimination rates, ...), which are fully documented at `?wrap_table`.
 
 
 ***
