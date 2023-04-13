@@ -1,6 +1,6 @@
 This description explains how to (1) install R, (2, 3) two helper packages, (4) finally the SSM software itself on Windows and (5) how to run it.
 
-#### In short:
+#### Short procedure
 1. Install [R](https://cloud.r-project.org/)
 2. Install [Rtools](https://cran.r-project.org/bin/windows/Rtools/). 
 3. Open R as administrator and run `install.packages("devtools")`
@@ -8,7 +8,7 @@ This description explains how to (1) install R, (2, 3) two helper packages, (4) 
 5. Run `library(SSM)`
 
 
-#### Detailed instructions and troubleshooting:
+#### Detailed instructions and troubleshooting
 
 1. The SSM software is a package which runs in the freely available R statistical environment. To use it, you first need to install the latest version of R from the its [project web page](https://cloud.r-project.org/). Use the `base distribution` (i.e., install R for the first time), and if you have not installed it already on your computer. During installation, you may accept most of the suggested options, as well as the path to which R and its components is installed. When using Windows, you may then simply use the R Desktop icon to open this R programming environment (which consists of a so-called console where you can type in commands or copy-paste in longer code scripts).
 
