@@ -1,10 +1,16 @@
 #### How to use R
 
-You can type in any of the commands shown below in `grey` into the R program console and then press the Enter key on your keyboard to make R execute the command. Since this is not very convenient, you can of course also copy+paste longer commands into R. You can also copy in several commands at once and separate them using a semicolon `;`. However, and because this makes changing any input parameters impossible, you may also first copy+paste the below example commands into a [text editor](https://notepad-plus-plus.org/), where you can modify (and also save) it before copying it into the R console. Some users may also prefer to use [RStudio](https://www.rstudio.com/categories/rstudio-ide/), which directly integrates the editing of longer R command texts (i.e., scripts) and their R execution.
+You can type in any of the commands shown below in `grey` into the R program console and then press the Enter key on your keyboard to make R execute the command. 
+
+Since this is not very convenient, you can of course also copy+paste longer commands into R. You can also copy in several commands at once and separate them using a semicolon `;`. 
+
+However, and because this makes changing any input parameters impossible, you may also first copy+paste the below example commands into a [text editor](https://notepad-plus-plus.org/), where you can modify (and also save) it before copying it into the R console. Some users may also prefer to use [RStudio](https://www.rstudio.com/categories/rstudio-ide/), which directly integrates the editing of longer R command texts (i.e., scripts) and their R execution.
 
 #### Functions, arguments and variables
 
-The functionalities SSM provides are available as so-called R functions. These are commands with different names, and are followed by brackets; the brackets contain arguments which tell the function on which data and in which way to work. Apart from executing functions, R can also be used to define simple and more complicated variables (using the assignment operator `<-`), which can then also be used as function arguments. All such is used in the grey code areas of the below usage examples.
+The functionalities SSM provides are available as so-called R functions. These are commands with different names, and are followed by brackets; the brackets contain arguments which tell the function on which data and in which way to work. 
+
+Apart from executing functions, R can also be used to define simple and more complicated variables (using the assignment operator `<-`), which can then also be used as function arguments. All such is used in the grey code areas of the below usage examples.
 
 ***
 
@@ -16,22 +22,45 @@ This is the main function of the SSM package, and most likely the one you will w
 > `library(SSM)`
 
 ##### 2. define `input_table`
-A main function argument is an example `input_table` which contains information on sewage treatment plants (STPs) from Switzerland and neighbouring countries, as well as swiss lakes. Check `?input_table` for its full description. The table is shipped as Excel-spreadsheet along with the SSM package folder; to detect its location use
+A main function argument is an example `input_table` which contains information on sewage treatment plants (STPs) from Switzerland and neighbouring countries, as well as swiss lakes. Check `?input_table` for its full description. The table is shipped as Excel-spreadsheet along with the SSM package folder. To detect its location use
 
 > `file.path( system.file("extdata", package = "SSM"), "model_inputs.xlsx")`
 
-You may copy this Excel file from this package location to another location (e.g., `"C:/my_projects/SSM/model_inputs.xlsx"`) and modify/save it, and then load its relevant spreadsheet into R with commands (the first three table rows are only explanatory and thus skipped):
+You may copy this Excel file from this package location to another location (e.g., `"C:/my_projects/SSM/model_inputs.xlsx"`) and modify/save it, and then load its relevant spreadsheet into R with the following commands (the first three table rows are only explanatory and thus skipped):
 
-> `my_path <- `"C:/my_projects/SSM/model_inputs.xlsx"``
+> `my_path <- "C:/my_projects/SSM/model_inputs.xlsx"`
+
 > `input_table <- openxlsx:::read.xlsx(xlsxFile = my_path , sheet = "model_inputs", startRow = 3)`
 
+Otherwise, and if you do not require any modifications to it, the example `input_table` is already loaded per default into R when you start the SSM package.
+
+##### 3. define output path
+Similar to the table input, you must define an output path, to which results from `wrap_table` should be written. For example, this could be the same folder as for the Excel table:
+
+path_out <- "C:/my_projects/SSM"`
+
+##### 4. define compound properties
+
+`compound_name <- "Diclofenac"`
+
+`compound_load_gramm_per_capita_and_day <- c(`
+	`100 * 1E-6,	# smaller value`
+	`500 * 1E-6	# larger value`
+`)`
+
+`compound_elimination_STP <- data.frame(	`
+	`COD_treatment = c(0.4, 0.5),`
+	`nitrification = c(0.3, 0.6),`
+	`denitrification = c(0.15, 0.2),`
+	`P_elimination = c(0.1, 0.2),`
+	`GAC = c(0, 0.15),`
+	`combi = c(0, 0.05),`
+	`ozonation = c(0.4, 0.7),`
+	`PAC = c(0, 0.3),`
+	`undefined = c(0, 0.12)`
+`)`
 
 
-
-
-
-> ##### Output-Pfad setzen:
-> `path_out <- "C:/Projects/VSA/round_fin/example_outputs"`
 
 
 
