@@ -8,4 +8,7 @@ The functionalities SSM provides are available as so-called R functions. These a
 
 #### Function `wrap_table`
 
-Wrapper function on [calc_load()](http://127.0.0.1:14051/library/SSM/help/calc_load) to calculate minimum and maximum loads and concentrations of a compound in a river network from an input table containing information on sewage treatment plants (STPs) and lake nodes. STP_scenario_year allows simulations for different stages of advanced treatment or a rerouting of STPs.
+This is the main function of the SSM package, and most likely the one you will want to work with. It calculates minimum and maximum loads and concentrations of a compound in a river network from an input table containing information on sewage treatment plants (STPs) and lake nodes. Moreover, the argument `STP_scenario_year` allows simulations for different stages of advanced treatment or a rerouting of STPs. The below script shows a step-by-step procedure on how to use `wrap_table`. For a full documentation of all its options, please check its help site by typing `?wrap_table` into the R console.
+
+
+
