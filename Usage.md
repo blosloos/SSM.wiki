@@ -8,7 +8,7 @@ However, and because this makes changing any input parameters impossible, you ma
 
 #### Functions, arguments and variables
 
-The functionalities SSM provides are available as so-called R functions. These are commands with different names, and are followed by brackets; the brackets contain arguments which tell the function on which data and in which way to work. 
+The functionalities SSM provides are available as so-called R functions. These are commands with different names, and are followed by brackets. The brackets contain arguments which tell the function on which data and in which way to work. 
 
 Apart from executing functions, R can also be used to define simple and more complicated variables (using the assignment operator `<-`), which can then also be used as function arguments. All such is used in the grey code areas of the below usage examples.
 
@@ -40,27 +40,33 @@ Similar to the table input, you must define an output path, to which results fro
 path_out <- "C:/my_projects/SSM"`
 
 ##### 4. define compound properties
+Now, specify the properties of the compound for which you want to simulate the degradation. Let`s start with the name of the compound:
 
 `compound_name <- "Diclofenac"`
 
-`compound_load_gramm_per_capita_and_day <- c(`
-	`100 * 1E-6,	# smaller value`
-	`500 * 1E-6	# larger value`
-`)`
+... and its daily load discharged per capita (for range calculations, the lower and higher estimates need to be provided):
 
-`compound_elimination_STP <- data.frame(	`
-	`COD_treatment = c(0.4, 0.5),`
-	`nitrification = c(0.3, 0.6),`
-	`denitrification = c(0.15, 0.2),`
-	`P_elimination = c(0.1, 0.2),`
-	`GAC = c(0, 0.15),`
-	`combi = c(0, 0.05),`
-	`ozonation = c(0.4, 0.7),`
-	`PAC = c(0, 0.3),`
-	`undefined = c(0, 0.12)`
-`)`
+`compound_load_gramm_per_capita_and_day <- c(
+	100 * 1E-6,
+	500 * 1E-6
+)`
+
+... and finally its elimiation ranges for the different STP stages (mind the `=c( , )` syntax for each of the entries to this data frame variable):
+
+`compound_elimination_STP <- data.frame(
+COD_treatment = c(0.4, 0.5),
+	nitrification = c(0.3, 0.6),
+	denitrification = c(0.15, 0.2),
+	P_elimination = c(0.1, 0.2),
+	GAC = c(0, 0.15),
+	combi = c(0, 0.05),
+	ozonation = c(0.4, 0.7),
+	PAC = c(0, 0.3),
+	undefined = c(0, 0.12)
+)`
 
 
+##### 5. 
 
 
 
