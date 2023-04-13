@@ -1,0 +1,1 @@
+Once in a while, new version of SSM might be released on GitHub (having loaded the SSM library in R with `load(SSM)`, you can check the current verion and release date with `?SSM`). For updating, close all openend R session and simply repeat the installation step 5.
