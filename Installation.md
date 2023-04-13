@@ -20,3 +20,8 @@ This description explains how to (1) install R, (2, 3) two helper packages, (4) 
 
 5. Finally, type or copy-paste the command `library(SSM)` into the opened R console. This loads the SSM package so that its functions/commands can be used in R. You may type in `?SSM` to show the help and description notes of the package in your web browser.
 
+#### Updates
+
+Once in a while, a new version of SSM might be released on GitHub (having loaded the SSM library in R with load(SSM), you can check the current verion and release date with ?SSM). For updating to a new version, close all openend R sessions and simply repeat the installation step 4.
+
+
