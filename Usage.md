@@ -4,7 +4,7 @@ You can type in any of the commands shown below in `grey` into the R program con
 
 #### Functions, arguments and variables
 
-The functionalities SSM provides are available as so-called R functions. These are commands with different names, and followed by brackets; the brackets contain arguments which tell the function on which data and in which way to work. Apart from executing functions, R can also be used to define simple and more complicated variables (using the assignment operator `<-`), which can then also be used as function arguments. All such is used in the grey code areas of the below usage examples.
+The functionalities SSM provides are available as so-called R functions. These are commands with different names, and are followed by brackets; the brackets contain arguments which tell the function on which data and in which way to work. Apart from executing functions, R can also be used to define simple and more complicated variables (using the assignment operator `<-`), which can then also be used as function arguments. All such is used in the grey code areas of the below usage examples.
 
 #### Function `wrap_table`
 
