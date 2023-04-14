@@ -22,6 +22,6 @@ This description explains how to (1) install R, (2, 3) two helper packages, (4) 
 
 #### Updates
 
-Once in a while, a new version of SSM might be released on GitHub (having loaded the SSM library in R with `library(SSM)`, you can check the current version and release date with `?SSM`). For updating to a new version, close all openend R sessions and simply repeat the installation step 4.
+Once in a while, a new version of SSM might be released on GitHub (having loaded the SSM library in R with `library(SSM)`, you can check the current version and release date with `?SSM`). For updating to a new version, close all openend R sessions and simply repeat the above installation steps 4 and 5.
 
 
