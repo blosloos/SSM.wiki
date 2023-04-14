@@ -28,7 +28,7 @@ A main function argument is an example `input_table` which contains information 
 
 > `file.path( system.file("extdata", package = "SSM"), "model_inputs.xlsx")`
 
-You may copy this Excel file from this package location to another location (e.g., `"C:/my_projects/SSM/model_inputs.xlsx"`) and modify/save it, and then load its relevant spreadsheet into R with the following commands (the first three table rows are only explanatory and thus skipped):
+You may copy this Excel file from this package location to another location (e.g., `"C:/my_projects/SSM/model_inputs.xlsx"`) and modify/save it, and then load its relevant spreadsheet into R with the following commands (the first three table rows are only explanatory and must therefore be skipped with `startRow = 3`):
 
 > `my_path <- "C:/my_projects/SSM/model_inputs.xlsx"`
 
