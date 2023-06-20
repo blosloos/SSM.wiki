@@ -9,3 +9,8 @@ The following documentation refers to previous models on which SSM was based:
 [Ort_2009_DokumentationStoffflussmodellMicroPoll.pdf](https://github.com/blosloos/SSM/files/11801194/Ort_2009_DokumentationStoffflussmodellMicroPoll.pdf)
 
 [Ort-2007-GWA_Mikroverunreinigungen._Nationales_Stoffflussmodell.pdf](https://github.com/blosloos/SSM/files/11801195/Ort-2007-GWA_Mikroverunreinigungen._Nationales_Stoffflussmodell.pdf)
+
+The SSM model is largely based on the publication of Ort et al. (ES&T, 2009, 43, pp. 3214-3220).
+
+
+
