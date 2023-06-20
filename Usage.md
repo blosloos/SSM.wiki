@@ -60,9 +60,9 @@ Now, specify the properties of the compound for which you want to simulate the d
 
 ... and its daily load discharged per capita (for range calculations, the lower and higher estimates need to be provided):
 
-> `compound_load_gramm_per_capita_and_day <- c(100 * 1E-6, 500 * 1E-6)`
+> `compound_load_gramm_per_capita_and_day <- c(600 * 1E-6, 900 * 1E-6)`
 
-... and finally its elimination ranges for the different STP stages (mind the `=c( , )` syntax for each of the entries to this data frame variable):
+... and finally its elimination ranges for the different STP stages (mind the `=c( , )` syntax for each of the entries to this data frame variable; these are only exemplary data which are not necessarily the best estimates for this compound):
 
 > `compound_elimination_STP <- data.frame(COD_treatment = c(0.4, 0.5), nitrification = c(0.3, 0.6), denitrification = c(0.15, 0.2), P_elimination = c(0.1, 0.2), GAC = c(0, 0.15), combi = c(0, 0.05), ozonation = c(0.4, 0.7), PAC = c(0, 0.3), undefined = c(0, 0.12))`
 
