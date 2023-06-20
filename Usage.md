@@ -16,7 +16,7 @@ Apart from executing functions, R can also be used to define simple and more com
 
 #### Function `wrap_table`
 
-This is the main function of the SSM package, and most likely the one you will want to work with. It calculates minimum and maximum loads and concentrations of a compound in a river network from an input table containing information on sewage treatment plants (STPs) and lake nodes. Moreover, the argument `STP_scenario_year` allows simulations for different stages of advanced treatment or a rerouting of STPs. The below script shows a step-by-step example procedure on how to use `wrap_table`. For a full documentation of all its options, please check its help site by typing `?wrap_table` into the R console.
+This is the main function of the SSM package, and most likely the one you will want to work with. It calculates minimum and maximum loads and concentrations of a compound in a river network from an input table containing information on sewage treatment plants (STPs) and lake nodes. Moreover, the argument `STP_scenario_year` allows simulations for different stages of advanced treatment or a rerouting of STPs. The below script shows a step-by-step example procedure on how to use `wrap_table`. For a full documentation of all its options, please check its help site by typing `?wrap_table` into the R console. You may also use the exemplary [script shipped with the package](https://github.com/blosloos/SSM/blob/main/inst/run_SSM_script.r).
 
 
 ##### 1. load the SSM R package for usage
