@@ -70,11 +70,11 @@ Now, specify the properties of the compound for which you want to simulate the d
 ##### 6. run `wrap_table`
 Using the above variables as function arguments, and some additional arguments defined directly in the function call, execute `wrap_table`:
 
-> `wrap_table(input_table = input_table, STP_scenario_year = 2030, STP_reroute = TRUE, STP_filter_steps = TRUE,	STP_discharge_per_capita = 375,	 compound_name = compound_name, compound_load_gramm_per_capita_and_day = compound_load_gramm_per_capita_and_day, compound_elimination_method = "compound_specific", compound_elimination_STP = compound_elimination_STP, with_lake_elimination = FALSE, add_absolute_load = FALSE, use_columns_local_river_discharge = use_columns_local_discharge, use_STP_elimination_rate = use_columns_STP_elimination_rate, add_columns_from_input_table = c("ID_next", "X_position", "Y_position"), scenario_name = compound_name, path_out = path_out, overwrite = TRUE, write_csv = TRUE, use_sep_csv = ",")`
+> `wrap_table(input_table = input_table, STP_scenario_year = 2030, STP_reroute = TRUE, STP_filter_steps = TRUE,	STP_discharge_method = "inhabitants", STP_discharge_per_capita = 375,	 compound_name = compound_name, compound_load_gramm_per_capita_and_day = compound_load_gramm_per_capita_and_day, compound_elimination_method = "compound_specific", compound_elimination_STP = compound_elimination_STP, with_lake_elimination = FALSE, add_absolute_load = FALSE, use_columns_local_river_discharge = use_columns_local_discharge, use_STP_elimination_rate = use_columns_STP_elimination_rate, add_columns_from_input_table = c("ID_next", "X_position", "Y_position"), scenario_name = compound_name, path_out = path_out, overwrite = TRUE, write_csv = TRUE, use_sep_csv = ",")`
 
 After having run the function (i.e., the R command prompt `>` appears gain), check your `path_out`-folder for an csv output file named after your compound. Check the `Value` section at `?wrap_table` for a documentation of this output file.
 
-Apart from what is used above, there are numerous other options for running `wrap_table` (e.g., on lake elimination, or adding absolute loads, or using STP- instead of compound-specific elimination rates, ...), which are fully documented at `?wrap_table`.
+Apart from what is used above, there are numerous other options for running `wrap_table` (e.g., on lake elimination, or adding absolute loads, or using STP- instead of compound-specific elimination rates, STP_discharge_method = "inhabitants", ...), which are fully documented at `?wrap_table`.
 
 
 ***
